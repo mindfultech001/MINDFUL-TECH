@@ -1,0 +1,37 @@
+{
+  "name": "mindfultech-app",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "start": "node backend/server.js"
+  },
+  "dependencies": {
+    "axios": "^1.6.5",
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^5.2.1",
+    "firebase": "^12.12.0",
+    "groq-sdk": "^0.4.0",
+    "jsonwebtoken": "^9.0.3",
+    "lucide-react": "^0.263.1",
+    "mime-types": "^3.0.2",
+    "mongoose": "^9.1.4",
+    "nodemailer": "^6.9.7",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.7.0",
+    "vite": "^4.5.14"
+  },
+  "description": "",
+  "main": "main.js",
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}
