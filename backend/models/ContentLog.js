@@ -8,11 +8,11 @@ const contentLogSchema = new mongoose.Schema({
   },
   url: {
     type: String,
-    required: true
+    default: ''
   },
   title: {
     type: String,
-    required: true
+    default: ''
   },
   text: {
     type: String,
@@ -20,8 +20,10 @@ const contentLogSchema = new mongoose.Schema({
   },
   category: {
     type: String,
-    required: true,
-    enum: ['harmful', 'educational', 'explicit', 'entertaining', 'news', 'social_media', 'productive', 'neutral'],
+    enum: [
+      'harmful', 'educational', 'explicit', 'entertaining',
+      'news', 'social_media', 'productive', 'neutral', 'other'
+    ],
     default: 'neutral'
   },
   confidence: {
@@ -34,11 +36,6 @@ const contentLogSchema = new mongoose.Schema({
     type: String,
     default: ''
   },
-  timestamp: {
-    type: Date,
-    default: Date.now
-  },
-  // Legacy fields for compatibility
   platform: {
     type: String,
     default: 'Other'
@@ -59,10 +56,10 @@ const contentLogSchema = new mongoose.Schema({
     type: String,
     enum: ['low', 'medium', 'high'],
     default: 'low'
-  }
-}, {
-  timestamps: true
-});
+  },
+  note: {
+    type: String,
+    default: ''
   },
   aiAnalyzed: {
     type: Boolean,
@@ -72,6 +69,6 @@ const contentLogSchema = new mongoose.Schema({
     type: Date,
     default: Date.now
   }
-});
+}, { timestamps: true });
 
 export default mongoose.model('ContentLog', contentLogSchema);

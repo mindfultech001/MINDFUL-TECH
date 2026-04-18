@@ -1,31 +1,32 @@
 {
   "version": 2,
   "buildCommand": "npm run build",
+  "outputDirectory": "dist",
   "public": false,
   "redirects": [
     {
       "source": "/api/auth/:path*",
-      "destination": "https://your-backend-url/api/auth/:path*",
+      "destination": "https://YOUR-BACKEND.onrender.com/api/auth/:path*",
       "permanent": false
     },
     {
       "source": "/api/user/:path*",
-      "destination": "https://your-backend-url/api/user/:path*",
+      "destination": "https://YOUR-BACKEND.onrender.com/api/user/:path*",
       "permanent": false
     },
     {
       "source": "/api/content/:path*",
-      "destination": "https://your-backend-url/api/content/:path*",
+      "destination": "https://YOUR-BACKEND.onrender.com/api/content/:path*",
       "permanent": false
     },
     {
       "source": "/api/mood/:path*",
-      "destination": "https://your-backend-url/api/mood/:path*",
+      "destination": "https://YOUR-BACKEND.onrender.com/api/mood/:path*",
       "permanent": false
     },
     {
       "source": "/api/focus/:path*",
-      "destination": "https://your-backend-url/api/focus/:path*",
+      "destination": "https://YOUR-BACKEND.onrender.com/api/focus/:path*",
       "permanent": false
     }
   ],

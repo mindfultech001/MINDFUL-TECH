@@ -1,10 +1,16 @@
 import Groq from 'groq-sdk';
 
-const getAiApiKey = () => process.env.GROQ_API_KEY || process.env.GENERATIVE_API_KEY || process.env.GOOGLE_API_KEY;
+const getAiApiKey = () =>
+  process.env.GROQ_API_KEY ||
+  process.env.GENERATIVE_API_KEY ||
+  process.env.GOOGLE_API_KEY;
+
 const createGroqClient = () => {
   const apiKey = getAiApiKey();
   if (!apiKey) {
-    throw new Error('Missing AI API key. Set GROQ_API_KEY, GENERATIVE_API_KEY, or GOOGLE_API_KEY.');
+    throw new Error(
+      'Missing AI API key. Set GROQ_API_KEY, GENERATIVE_API_KEY, or GOOGLE_API_KEY.'
+    );
   }
   return new Groq({ apiKey });
 };
@@ -28,7 +34,10 @@ Respond ONLY with valid JSON in this exact format:
 {
   "category": "one_of_the_above_categories",
   "confidence": 0.95,
-  "reason": "Brief explanation of why this category was chosen"
+  "reason": "Brief explanation of why this category was chosen",
+  "harmful": false,
+  "riskLevel": "low",
+  "suggestion": "A short wellness tip for the user"
 }
 
 Content to analyze: "${contentInput}"`;
@@ -37,7 +46,7 @@ Content to analyze: "${contentInput}"`;
       messages: [{ role: 'user', content: prompt }],
       model: 'meta-llama/llama-4-scout-17b-16e-instruct',
       temperature: 0.1,
-      max_tokens: 200
+      max_tokens: 300
     });
 
     const text = response.choices[0]?.message?.content || '';
@@ -46,22 +55,21 @@ Content to analyze: "${contentInput}"`;
 
     const analysis = JSON.parse(jsonMatch[0]);
 
-    // Validate category
-    const validCategories = ['harmful', 'educational', 'explicit', 'entertaining', 'news', 'social_media', 'productive', 'neutral'];
+    const validCategories = [
+      'harmful', 'educational', 'explicit', 'entertaining',
+      'news', 'social_media', 'productive', 'neutral'
+    ];
+
     if (!validCategories.includes(analysis.category)) {
       analysis.category = 'neutral';
       analysis.confidence = 0.5;
       analysis.reason = 'Unable to classify, defaulting to neutral';
     }
 
-    return analysis;
-
-    const analysis = JSON.parse(jsonMatch[0]);
-
     return {
       success: true,
       analysis: {
-        category: analysis.category || 'other',
+        category: analysis.category,
         harmful: analysis.harmful || false,
         reason: analysis.reason || 'Content analyzed successfully',
         riskLevel: analysis.riskLevel || 'low',
@@ -76,7 +84,7 @@ Content to analyze: "${contentInput}"`;
       success: false,
       error: error.message,
       analysis: {
-        category: 'other',
+        category: 'neutral',
         harmful: false,
         reason: 'Analysis unavailable',
         riskLevel: 'low',
